@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Tamil Nadu CCMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar -->
+    <aside class="ccms-sidebar p-3 flex-shrink-0 d-flex flex-column">
+      <div class="font-serif fw-bold fs-5 text-white mb-1">Tamil Nadu CCMS</div>
+      <div id="roleBadge" class="small mb-4" style="color: var(--gold);">Officer Workspace</div>
+
+      <nav class="d-flex flex-column gap-1" id="sidebarNav" aria-label="Dashboard sections">
+        <button class="nav-btn active" data-tab="overview">Overview</button>
+        <button class="nav-btn" data-tab="cases">Cases</button>
+        <button class="nav-btn" data-tab="alerts">Alerts</button>
+        <button class="nav-btn" data-tab="missing">Missing Items</button>
+        <button class="nav-btn" data-tab="analytics">Analytics</button>
+        <button class="nav-btn" data-tab="registers">Registers</button>
+        <button class="nav-btn" data-tab="password">Change Password</button>
+      </nav>
+
+      <button id="logoutBtn" type="button" class="btn btn-outline-light btn-sm w-100 mt-auto">Sign out</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-grow-1 p-4" style="min-width: 0; overflow-x: hidden;">
+      <div id="dashAlert" class="alert alert-warning d-none small" role="alert"></div>
+
+      <!-- Overview -->
+      <section data-panel="overview">
+        <h1 class="h3 mb-3">Overview</h1>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><div class="small text-muted">All Cases</div><div id="kpiAll" class="fs-3 fw-bold" style="color: var(--maroon);">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><div class="small text-muted">Madras High Court</div><div id="kpiMhc" class="fs-3 fw-bold">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><div class="small text-muted">Madurai Bench</div><div id="kpiMb" class="fs-3 fw-bold">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><div class="small text-muted">Supreme Court</div><div id="kpiSc" class="fs-3 fw-bold">0</div></div></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><span class="badge bg-danger">Red · Overdue / Contempt ≤10d</span><div id="urgRed" class="fs-4 fw-bold mt-2">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><span class="badge bg-warning text-dark">Orange · Due ≤3d</span><div id="urgOrange" class="fs-4 fw-bold mt-2">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><span class="badge bg-info text-dark">Yellow · Due ≤10d</span><div id="urgYellow" class="fs-4 fw-bold mt-2">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ccms-card p-3"><span class="badge bg-success">Green · Later</span><div id="urgGreen" class="fs-4 fw-bold mt-2">0</div></div></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-5">
+            <div class="ccms-card p-3 h-100">
+              <h2 class="h5">Daily Tracker (Today)</h2>
+              <div class="d-flex gap-4 mt-3">
+                <div><div class="small text-muted">Received</div><div id="dailyRec" class="fs-3 fw-bold">0</div></div>
+                <div><div class="small text-muted">Completed</div><div id="dailyComp" class="fs-3 fw-bold text-success">0</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="ccms-card p-3 h-100">
+              <h2 class="h5">Act First</h2>
+              <ul id="actFirstList" class="list-group list-group-flush small mt-2"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cases -->
+      <section data-panel="cases" class="d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h3 mb-0">Cases</h1>
+          <div class="d-flex gap-2">
+            <button id="exportCsvBtn" class="btn btn-outline-secondary btn-sm">Excel / CSV</button>
+            <button onclick="window.print()" class="btn btn-outline-secondary btn-sm">PDF / Print</button>
+          </div>
+        </div>
+        <div class="ccms-card p-3">
+          <table id="casesTable" class="table table-striped table-sm w-100">
+            <thead>
+              <tr><th>Case Number</th><th>Court</th><th>Title</th><th>Urgency</th><th>Status</th><th>Due Date</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section data-panel="alerts" class="d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h3 mb-0">Simulated Alerts</h1>
+          <button id="runAlertsBtn" class="btn btn-maroon btn-sm">Run Mock Alerts (Admin)</button>
+        </div>
+        <ul id="alertsList" class="list-group ccms-card"></ul>
+      </section>
+
+      <!-- Missing Items -->
+      <section data-panel="missing" class="d-none">
+        <h1 class="h3 mb-3">Missing Items</h1>
+        <ul id="missingList" class="list-group ccms-card"></ul>
+      </section>
+
+      <!-- Analytics -->
+      <section data-panel="analytics" class="d-none">
+        <h1 class="h3 mb-3">Analytics</h1>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Urgency Split</h2><div id="chartUrgency" style="height:260px"></div></div></div>
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Allocation Funnel</h2><div id="chartFunnel" style="height:260px"></div></div></div>
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Case Ageing</h2><div id="chartAgeing" style="height:260px"></div></div></div>
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Section Workload</h2><div id="chartWorkload" style="height:260px"></div></div></div>
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Received vs Completed Trend</h2><div id="chartTrend" style="height:260px"></div></div></div>
+          <div class="col-md-6"><div class="ccms-card p-3"><h2 class="h6">Rejection Reasons</h2><div id="chartRejections" style="height:260px"></div></div></div>
+        </div>
+      </section>
+
+      <!-- Registers -->
+      <section data-panel="registers" class="d-none">
+        <h1 class="h3 mb-3">Registers</h1>
+        <div id="registersGrid" class="row g-3"></div>
+      </section>
+
+      <!-- Change Password -->
+      <section data-panel="password" class="d-none">
+        <h1 class="h3 mb-3">Change Password</h1>
+        <div class="ccms-card p-4" style="max-width: 440px;">
+          <div id="pwdMsg" class="alert d-none py-2 small" role="alert"></div>
+          <form id="changePwdForm" novalidate>
+            <div class="mb-3">
+              <label for="currentPwd" class="form-label small fw-semibold">Current Password</label>
+              <input id="currentPwd" type="password" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="newPwd" class="form-label small fw-semibold">New Password (min 10 characters)</label>
+              <input id="newPwd" type="password" class="form-control" required minlength="10" />
+            </div>
+            <button type="submit" class="btn btn-maroon btn-sm">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tamil Nadu Court Case Monitoring System (CCMS)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ccms-gov-strip py-1">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span>Government of Tamil Nadu &middot; Law &amp; Litigation Portal</span>
+      <span>English</span>
+    </div>
+  </div>
+
+  <header class="ccms-header py-3 sticky-top">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <a href="/" class="ccms-brand fs-4 d-block">Tamil Nadu CCMS</a>
+        <small class="text-muted">Court Case Monitoring System</small>
+      </div>
+      <nav class="d-flex align-items-center gap-3 small fw-semibold">
+        <a href="#modules" class="text-decoration-none" style="color: var(--ink);">Modules</a>
+        <a href="#about" class="text-decoration-none" style="color: var(--ink);">About Us</a>
+        <a href="#terms" class="text-decoration-none" style="color: var(--ink);">Terms of Use</a>
+        <a href="#feedback" class="text-decoration-none" style="color: var(--ink);">Feedback</a>
+        <a href="/login.html" class="btn btn-maroon btn-sm px-3">Officer Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <section class="text-center mb-5">
+      <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(110,30,43,0.1); color: var(--maroon);">
+        Departmental Litigation Monitoring Portal
+      </span>
+      <h1 class="display-5 fw-semibold">Court Case Monitoring System</h1>
+      <p class="mx-auto mt-3" style="max-width: 700px; color: var(--ink-muted);">
+        Track writ petitions, appeals, daily cause lists, counter affidavits, contempt matters,
+        and government counsel fee bills across the Madras High Court, Madurai Bench, and
+        Supreme Court of India.
+      </p>
+      <div class="mt-4">
+        <a href="/login.html" class="btn btn-maroon px-4 me-2">Sign in to Portal</a>
+        <a href="#about" class="btn btn-outline-secondary px-4">Learn More</a>
+      </div>
+    </section>
+
+    <section class="row g-4 mb-5">
+      <div class="col-md-6">
+        <figure class="m-0 ccms-card p-2">
+          <img src="/images/madras-high-court.jpg" alt="Madras High Court, established 1862" class="ccms-court-img" />
+          <figcaption class="text-center py-2">
+            <strong style="color: var(--gold);">1862</strong> &middot;
+            <span class="font-serif fw-semibold">Madras High Court</span> &middot;
+            <span class="small text-muted">Principal Seat, Chennai</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="col-md-6">
+        <figure class="m-0 ccms-card p-2">
+          <img src="/images/madurai-bench.jpg" alt="Madurai Bench of the Madras High Court, established 2004" class="ccms-court-img" />
+          <figcaption class="text-center py-2">
+            <strong style="color: var(--gold);">2004</strong> &middot;
+            <span class="font-serif fw-semibold">Madurai Bench</span> &middot;
+            <span class="small text-muted">Permanent Bench, Madurai</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="modules" class="mb-5">
+      <h2 class="text-center mb-4">Core Monitoring Modules</h2>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100">
+            <h3 class="h5" style="color: var(--maroon);">Cases &amp; Cause List</h3>
+            <p class="small text-muted mb-0">Central register of writs, appeals, civil/criminal cases, and upcoming hearing dates.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100">
+            <h3 class="h5" style="color: var(--maroon);">Counter Affidavits</h3>
+            <p class="small text-muted mb-0">Drafting, vetting, and filing milestones with deadline alerts.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100">
+            <h3 class="h5" style="color: var(--maroon);">Contempt &amp; Compliance</h3>
+            <p class="small text-muted mb-0">Priority tracking for time-bound orders and statutory contempt notices.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100">
+            <h3 class="h5" style="color: var(--maroon);">Fee Bills</h3>
+            <p class="small text-muted mb-0">Verification, approval, and settlement of government counsel fee bills.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100">
+            <h3 class="h5" style="color: var(--maroon);">Analytics &amp; Registers</h3>
+            <p class="small text-muted mb-0">Live Apache ECharts dashboards and 15 official numeric registers.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="ccms-card p-4 h-100 d-flex flex-column justify-content-center align-items-start">
+            <h3 class="h5" style="color: var(--maroon);">Role-Based Access</h3>
+            <p class="small text-muted mb-2">Secure single-session sign in for Admin and Dealing Hand officers.</p>
+            <a href="/login.html" class="btn btn-maroon btn-sm">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="mb-5">
+      <div class="ccms-card p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <p class="text-uppercase small fw-semibold mb-1" style="color: var(--maroon); letter-spacing: 0.1em;">About Us</p>
+            <h2 class="h3 mb-3">Built for Timely, Accountable Litigation Management</h2>
+            <p class="small text-muted mb-2">
+              The Tamil Nadu Court Case Monitoring System (CCMS) proof of concept helps
+              government departments track every writ petition, appeal, contempt notice,
+              and compliance deadline from filing through final disposal.
+            </p>
+            <p class="small text-muted mb-0">
+              All counts, urgency badges, charts, and registers are powered directly by a
+              structured PostgreSQL database with stored procedures, audit triggers, and
+              role-based access control using raw PHP and PDO.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="row g-2 text-center">
+              <div class="col-6"><div class="p-3 rounded" style="background: var(--parchment-deep);"><div class="fs-4 fw-bold" style="color: var(--maroon);">3</div><div class="small text-muted">Courts</div></div></div>
+              <div class="col-6"><div class="p-3 rounded" style="background: var(--parchment-deep);"><div class="fs-4 fw-bold" style="color: var(--maroon);">15</div><div class="small text-muted">Registers</div></div></div>
+              <div class="col-6"><div class="p-3 rounded" style="background: var(--parchment-deep);"><div class="fs-4 fw-bold" style="color: var(--maroon);">19+</div><div class="small text-muted">SQL Tables</div></div></div>
+              <div class="col-6"><div class="p-3 rounded" style="background: var(--parchment-deep);"><div class="fs-4 fw-bold" style="color: var(--maroon);">2</div><div class="small text-muted">Roles</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms of Use -->
+    <section id="terms" class="mb-5">
+      <div class="ccms-card p-4 p-md-5">
+        <p class="text-uppercase small fw-semibold mb-1" style="color: var(--maroon); letter-spacing: 0.1em;">Terms of Use</p>
+        <h2 class="h3 mb-3">Portal Usage Guidelines</h2>
+        <div class="row g-3 small text-muted">
+          <div class="col-md-4">
+            <h3 class="h6 text-dark">Authorized Personnel Only</h3>
+            <p class="mb-0">Access to case records is restricted to assigned Admin and Dealing Hand accounts. Do not share credentials.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-dark">Single Active Session</h3>
+            <p class="mb-0">Each account may only stay signed in on one browser at a time. Always click Sign out when finished.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-dark">Mock Data Notice</h3>
+            <p class="mb-0">This proof of concept contains simulated case data only and sends no real emails, SMS messages, or court filings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Form -->
+    <section id="feedback" class="mb-4">
+      <div class="ccms-card p-4 p-md-5 mx-auto" style="max-width: 720px;">
+        <p class="text-uppercase small fw-semibold mb-1" style="color: var(--maroon); letter-spacing: 0.1em;">Feedback</p>
+        <h2 class="h3 mb-1">Share Your Feedback</h2>
+        <p class="small text-muted mb-3">Suggestions, bug reports, or accessibility notes are stored in the CCMS database.</p>
+
+        <div id="fbAlert" class="alert d-none py-2 small" role="alert"></div>
+
+        <form id="feedbackForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="fbName" class="form-label small fw-semibold">Full Name</label>
+              <input id="fbName" type="text" class="form-control" required maxlength="120" placeholder="Enter your full name" />
+              <div class="invalid-feedback">Enter at least 2 characters.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="fbEmail" class="form-label small fw-semibold">Email Address</label>
+              <input id="fbEmail" type="email" class="form-control" required maxlength="160" placeholder="name@example.gov.in" />
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="fbCategory" class="form-label small fw-semibold">Category</label>
+              <select id="fbCategory" class="form-select" required>
+                <option value="general">General</option>
+                <option value="suggestion">Suggestion</option>
+                <option value="bug">Bug Report</option>
+                <option value="accessibility">Accessibility</option>
+              </select>
+              <div class="invalid-feedback">Select a valid category.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="fbRating" class="form-label small fw-semibold">Rating (1 to 5)</label>
+              <select id="fbRating" class="form-select" required>
+                <option value="">Select rating...</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Needs Work</option>
+                <option value="1">1 - Poor</option>
+              </select>
+              <div class="invalid-feedback">Please choose a rating between 1 and 5.</div>
+            </div>
+            <div class="col-12">
+              <label for="fbMessage" class="form-label small fw-semibold">Message (10–1000 characters)</label>
+              <textarea id="fbMessage" rows="3" class="form-control" required minlength="10" maxlength="1000" placeholder="Write your feedback here..."></textarea>
+              <div class="invalid-feedback">Message must be between 10 and 1000 characters.</div>
+            </div>
+            <div class="col-12">
+              <button id="fbSubmit" type="submit" class="btn btn-maroon px-4">Submit Feedback</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ccms-footer py-4 text-center mt-5">
+    <div class="container">
+      Tamil Nadu Court Case Monitoring System (CCMS) &middot; Proof of Concept &middot; Raw PHP + PostgreSQL
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
